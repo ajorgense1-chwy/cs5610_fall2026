@@ -1,4 +1,4 @@
-<script>
+<!-- <script>
   import ToDoItem from "#lib/todoList/toDoItem.svelte";
     import TicTacToeCell from "./TicTacToeCell.svelte";
     import {
@@ -18,25 +18,31 @@
         updateCurrentPlayerState();
     }
 
-</script>
+</script> -->
 
+<script>
+    let props = $props()
+
+    let games = props.data.games;
+    
+
+
+</script>
 <style>
 
 
     .board {
-        display: grid;
-        grid-template-columns: repeat(3, 20px);
+        /* display: grid; */
+        /* grid-template-columns: repeat(3, 20px); */
     }
 
 </style>
 
-<div class="board">
-    {#each boardData as row, rowIdx }
-        {#each row as cell, colIdx}
-            <TicTacToeCell cellValue={cell} col={colIdx} row={rowIdx}
-            onClick={updateBoardData}
-            />
-        {/each}
+<div class="list">
+    {#each games as game, rowIdx }
+        <div>    
+            <a href={`/games/tictactoe/${game._id}`}>Game ID {game._id}</a>
+        </div>
     {/each}
 
 </div>

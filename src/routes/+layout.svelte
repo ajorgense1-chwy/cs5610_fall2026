@@ -35,7 +35,8 @@
 		<div class="links">
 			<a href="/" class={page.url.pathname === '/' ? 'currentPage' : ''}>Home</a> - 
 			<a href="/games/2048" class={page.url.pathname === '/games/2048' ? 'currentPage' : ''}>2048</a> - 
-			<a href="/games/crossword" class={page.url.pathname === '/games/crossword' ? 'currentPage' : ''}>Crossowrd</a>					
+			<a href="/games/crossword" class={page.url.pathname === '/games/crossword' ? 'currentPage' : ''}>Crossowrd</a> - 					
+			<a href="/games/tictactoe" class={page.url.pathname === '/games/tictactoe' ? 'currentPage' : ''}>TicTacToe</a>
 		</div>
 	</div>
 	{@render children()}
