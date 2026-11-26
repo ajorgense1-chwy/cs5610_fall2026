@@ -40,4 +40,8 @@
 		</div>
 	</div>
 	{@render children()}
+
+	<form method="POST" action="/users/logout">
+		<button>Click Here To Logout</button>
+	</form>
 </main>

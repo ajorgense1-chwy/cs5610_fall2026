@@ -5,31 +5,47 @@
     let props = $props()
 
     let game = $state(props.data.game);
-    // console.log(gam÷e
 
-//               let { data } = $props();
-//   let game = $state(data.game);
-//   let error = $state('');
-    async function selectMove(xPosition, yPosition) {
-    const res = await fetch(page.url.pathname + '/move', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ xPosition: xPosition, yPosition: yPosition, tictactoeId: page.params.tictactoeId })
-    });
+    async function makeMove(xPos, yPos) {
+        // http://localhost:5173/games/tictactoe/{gameId}/move
+        const makeMoveResponse = await fetch(page.url.pathname + '/move', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ xPosition: xPos, yPosition: yPos})
 
-    if (res.ok) {
-        const updatedGameBoardResonse = await fetch(page.url.pathname, {
-        method: 'GET',
-        });
-        if(updatedGameBoardResonse.ok) {
-            const gameJson = await updatedGameBoardResonse.json()
-            console.log(gameJson)
-            game = gameJson
+        })
+        if(makeMoveResponse.ok) {
+            const getBoardRequest = await fetch(page.url.pathname,  {
+                method: 'GET'
+            })
+            const boardJson = await getBoardRequest.json()
+            game = boardJson
         }
+
+        console.log(makeMoveResponse.ok)
+
     }
+
+    // async function selectMove(xPosition, yPosition) {
+    // const res = await fetch(page.url.pathname + '/move', {
+    //   method: 'POST',
+    //   headers: { 'content-type': 'application/json' },
+    //   body: JSON.stringify({ xPosition: xPosition, yPosition: yPosition, tictactoeId: page.params.tictactoeId })
+    // });
+
+    // if (res.ok) {
+    //     const updatedGameBoardResonse = await fetch(page.url.pathname, {
+    //     method: 'GET',
+    //     });
+    //     if(updatedGameBoardResonse.ok) {
+    //         const gameJson = await updatedGameBoardResonse.json()
+    //         console.log(gameJson)
+    //         game = gameJson
+    //     }
+    // }
       
     // error = res.ok ? '' : body.message;
-  }
+//   }
 
 
 </script>
@@ -51,7 +67,7 @@
 <div class="board">
     {#each game.board as row, rowIdx} 
         {#each game.board[rowIdx] as value, colIdx}
-            <div class="cell" onclick={() => selectMove(rowIdx, colIdx)}>
+            <div class="cell" onclick={() => makeMove(rowIdx, colIdx)}>
 
                 {value}
             </div>

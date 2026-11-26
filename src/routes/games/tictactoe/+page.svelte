@@ -23,10 +23,8 @@
 <script>
     let props = $props()
 
-    let games = props.data.games;
+    let games = $derived(props.data.gameData);
     
-
-
 </script>
 <style>
 
@@ -44,5 +42,10 @@
             <a href={`/games/tictactoe/${game._id}`}>Game ID {game._id}</a>
         </div>
     {/each}
+
+    <form method="POST" action="?/create">
+        <button>Create New Game</button>
+
+    </form>
 
 </div>
