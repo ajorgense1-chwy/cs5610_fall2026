@@ -2,11 +2,11 @@ import { API_URL } from "#lib/server/api.js";
 import { redirect } from "@sveltejs/kit";
 
 async function createGameFnc( { fetch, cookies } ) {
-    const sessionId = cookies.get('sessionId');
+    const token = cookies.get('token');
     const newGameUrl = API_URL + '/api/tictactoe'
     const newGameResponse = await fetch(newGameUrl, { 
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'cookie': `sessionId=${sessionId}` }
+        headers: { 'content-type': 'application/json', 'cookie': `token=${token}` }
     });
     const gameResponseJson = await newGameResponse.json();
 
@@ -20,13 +20,13 @@ export const actions = {
 }
 
 export async function load({ params, fetch, cookies }) {
-    const sessionId = cookies.get('sessionId');
+    const token = cookies.get('token');
 
     // http://localhost:3000/api/tictactoe
     const getGameListUrl = API_URL + '/api/tictactoe';
 
     const response = await fetch(getGameListUrl, { method: 'GET',
-        headers: { 'content-type': 'application/json', 'cookie': `sessionId=${sessionId}` }
+        headers: { 'content-type': 'application/json', 'cookie': `token=${token}` }
      });
     const gameJSON = await response.json();
 

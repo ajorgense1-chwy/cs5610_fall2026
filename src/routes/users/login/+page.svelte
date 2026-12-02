@@ -1,6 +1,7 @@
 <script>
     let { form } = $props();
 </script>
+<h1>Login</h1>
 
 <form method="POST">
     <label>
