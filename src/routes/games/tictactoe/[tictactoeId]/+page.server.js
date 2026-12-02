@@ -1,14 +1,10 @@
-import { API_URL } from "#lib/server/api.js";
-
+import { API_URL, PUBLIC_SOCKET_URL } from '#lib/server/api.js';
+ 
 export async function load({ params, fetch }) {
-
-    // http://localhost:3000/api/tictactoe
-    const requestURL = API_URL + '/api/tictactoe/' + params.tictactoeId;
-    const response = await fetch(requestURL);
-    const jsonResponse = await response.json();
-
-    return { 
-        game: jsonResponse
-    };
-
+  const requestURL = API_URL + '/api/tictactoe/' + params.tictactoeId;
+  const response = await fetch(requestURL);
+  return {
+    game: await response.json(),
+    socketUrl: PUBLIC_SOCKET_URL // where the browser opens its socket
+  };
 }
